@@ -1,1 +1,1 @@
-export * from './src/GiftedMessenger';
+export * from './components/';
