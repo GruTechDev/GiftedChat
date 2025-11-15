@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { GiftedChat } from 'react-native-gifted-chat'
+import { GiftedChat, IMessage } from 'react-native-gifted-chat'
 import initialMessages from './messages'
 import { renderInputToolbar, renderActions, renderComposer, renderSend } from './InputToolbar'
 import {
@@ -10,6 +10,7 @@ import {
   renderMessageText,
   renderCustomView,
 } from './MessageContainer'
+import { Match } from 'autolinker/dist/es2015'
 
 const Chats = () => {
   const [text, setText] = useState('')
@@ -54,11 +55,10 @@ const Chats = () => {
       renderCustomView={renderCustomView}
       isCustomViewBottom
       messagesContainerStyle={{ backgroundColor: 'indigo' }}
-      parsePatterns={linkStyle => [
+      matchers={[
         {
           pattern: /#(\w+)/,
-          style: linkStyle,
-          onPress: tag => console.log(`Pressed on hashtag: ${tag}`),
+          onPress: (_currentMessage: IMessage, tag: string, _match: Match) => console.log(`Pressed on hashtag: ${tag}`),
         },
       ]}
     />
