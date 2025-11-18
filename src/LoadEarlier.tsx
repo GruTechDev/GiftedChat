@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   },
 })
 
-export interface LoadEarlierProps {
+export interface LoadEarlierMessagesProps {
   isLoadingEarlier?: boolean
   label?: string
   containerStyle?: StyleProp<ViewStyle>
@@ -49,12 +49,12 @@ export interface LoadEarlierProps {
   activityIndicatorStyle?: StyleProp<ViewStyle>
   activityIndicatorColor?: string
   activityIndicatorSize?: number | 'small' | 'large'
-  onLoadEarlier: () => void
+  onPress: () => void
 }
 
-export const LoadEarlier: React.FC<LoadEarlierProps> = ({
+export const LoadEarlierMessages: React.FC<LoadEarlierMessagesProps> = ({
   isLoadingEarlier = false,
-  onLoadEarlier,
+  onPress,
   label = 'Load earlier messages',
   containerStyle,
   wrapperStyle,
@@ -83,7 +83,7 @@ export const LoadEarlier: React.FC<LoadEarlierProps> = ({
   return (
     <TouchableOpacity
       style={[styles.container, containerStyle]}
-      onPress={onLoadEarlier}
+      onPress={onPress}
       disabled={isLoadingEarlier}
       accessibilityRole='button'
     >
